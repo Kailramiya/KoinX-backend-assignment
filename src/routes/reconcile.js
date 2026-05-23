@@ -54,7 +54,7 @@ router.get('/report/:runId', async (req, res, next) => {
     const entries = await Report.find({ runId: req.params.runId }).lean();
 
     if (req.query.format === 'csv') {
-      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader('Content-Disposition', `attachment; filename="report-${run.runId}.csv"`);
       return res.send(entriesToCsv(entries));
     }
@@ -101,7 +101,7 @@ router.get('/report/:runId/unmatched', async (req, res, next) => {
     }).lean();
 
     if (req.query.format === 'csv') {
-      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
       res.setHeader(
         'Content-Disposition',
         `attachment; filename="unmatched-${run.runId}.csv"`

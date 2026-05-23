@@ -107,7 +107,7 @@ async function runReconciliation(overrides = {}) {
       reportDocs.push({
         runId,
         category: 'unmatched_user',
-        reason: `Flagged during ingestion — excluded from matching. Issues: ${tx.flagReasons.join('; ')}`,
+        reason: `Flagged during ingestion - excluded from matching. Issues: ${tx.flagReasons.join('; ')}`,
         userTransaction: serializeTx(tx),
         exchangeTransaction: null,
         discrepancies: [],
@@ -119,7 +119,7 @@ async function runReconciliation(overrides = {}) {
       reportDocs.push({
         runId,
         category: 'unmatched_exchange',
-        reason: `Flagged during ingestion — excluded from matching. Issues: ${tx.flagReasons.join('; ')}`,
+        reason: `Flagged during ingestion - excluded from matching. Issues: ${tx.flagReasons.join('; ')}`,
         userTransaction: null,
         exchangeTransaction: serializeTx(tx),
         discrepancies: [],
